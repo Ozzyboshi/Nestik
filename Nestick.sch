@@ -5,8 +5,8 @@ $Descr A4 11693 8268
 encoding utf-8
 Sheet 1 1
 Title "Nestik"
-Date "2021-06-03"
-Rev "1git"
+Date "2026-11-25"
+Rev "3"
 Comp "Ozzypera Sukkoboshi"
 Comment1 "Huge thanks to raphnet"
 Comment2 "https://www.raphnet.net/electronique/arcade_control/arcade_control_en.php"
@@ -18,9 +18,9 @@ L 74xx:74LS165 U1
 U 1 1 60FB8D8D
 P 4985 2770
 F 0 "U1" H 5215 3525 50  0000 C CNN
-F 1 "74LS165" H 5200 1900 50  0000 C CNN
+F 1 "74HC165" H 5200 1900 50  0000 C CNN
 F 2 "Package_DIP:DIP-16_W7.62mm_Socket_LongPads" H 4985 2770 50  0001 C CNN
-F 3 "https://www.ti.com/lit/ds/symlink/sn74ls165a.pdf" H 4985 2770 50  0001 C CNN
+F 3 "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf" H 4985 2770 50  0001 C CNN
 	1    4985 2770
 	1    0    0    -1  
 $EndComp
@@ -29,9 +29,9 @@ L 74xx:74LS165 U2
 U 1 1 60FB96CF
 P 4980 5740
 F 0 "U2" H 5215 6495 50  0000 C CNN
-F 1 "74LS165" H 5205 4870 50  0000 C CNN
+F 1 "74HC165" H 5205 4870 50  0000 C CNN
 F 2 "Package_DIP:DIP-16_W7.62mm_Socket_LongPads" H 4980 5740 50  0001 C CNN
-F 3 "https://www.ti.com/lit/ds/symlink/sn74ls165a.pdf" H 4980 5740 50  0001 C CNN
+F 3 "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf" H 4980 5740 50  0001 C CNN
 	1    4980 5740
 	1    0    0    -1  
 $EndComp
@@ -356,7 +356,7 @@ U 1 1 60FFC023
 P 1995 3390
 F 0 "Q1" H 2185 3436 50  0000 L CNN
 F 1 "2N3904" H 2185 3345 50  0000 L CNN
-F 2 "Package_TO_SOT_THT:TO-92_Inline" H 2195 3315 50  0001 L CIN
+F 2 "Package_TO_SOT_THT:TO-92_Staggered_HandSolder" H 2195 3315 50  0001 L CIN
 F 3 "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF" H 1995 3390 50  0001 L CNN
 	1    1995 3390
 	1    0    0    -1  
@@ -376,6 +376,37 @@ F 3 "" H 2095 3690 50  0001 C CNN
 $EndComp
 Wire Wire Line
 	2095 3190 2095 3170
+$Comp
+L Device:R R2
+U 1 1 6A5E0001
+P 1740 3590
+F 0 "R2" H 1860 3560 50  0000 C CNN
+F 1 "4k7" H 1860 3640 50  0000 C CNN
+F 2 "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical" V 1670 3590 50  0001 C CNN
+F 3 "~" H 1740 3590 50  0001 C CNN
+	1    1740 3590
+	1    0    0    1   
+$EndComp
+$Comp
+L power:GND #PWR016
+U 1 1 6A5E0003
+P 1740 3790
+F 0 "#PWR016" H 1740 3540 50  0001 C CNN
+F 1 "GND" H 1745 3617 50  0000 C CNN
+F 2 "" H 1740 3790 50  0001 C CNN
+F 3 "" H 1740 3790 50  0001 C CNN
+	1    1740 3790
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	1740 3390 1740 3440
+Wire Wire Line
+	1740 3740 1740 3790
+Connection ~ 1740 3390
+Text Notes 1030 4300 0    50   ~ 0
+R2 keeps Q1 off when the LATCH low level\nis lifted to ~0.8-1 V by the protection\ndiodes of PAL controller ports.\nSwitching threshold with R2: ~1.7-1.9 V.
+Text Notes 5900 1080 0    50   ~ 0
+JP1: 1-2 = SNES (16 bit), 2-3 = NES (8 bit)
 Wire Wire Line
 	1795 3390 1680 3390
 Text Label 1030 3390 0    50   ~ 0
@@ -582,7 +613,7 @@ L Device:R_Network04 RN4
 U 1 1 6109E627
 P 2195 2800
 F 0 "RN4" H 2383 2846 50  0000 L CNN
-F 1 "10k" H 2383 2755 50  0000 L CNN
+F 1 "3k3" H 2383 2755 50  0000 L CNN
 F 2 "Resistor_THT:R_Array_SIP5" V 2470 2800 50  0001 C CNN
 F 3 "http://www.vishay.com/docs/31509/csc.pdf" H 2195 2800 50  0001 C CNN
 	1    2195 2800
@@ -841,4 +872,30 @@ NoConn ~ 9835 5990
 NoConn ~ 10290 5990
 NoConn ~ 10290 6335
 NoConn ~ 9835 6335
+$Comp
+L Device:R R3
+U 1 1 6B3C0001
+P 9100 2000
+F 0 "R3" H 9170 2046 50  0000 L CNN
+F 1 "1k" H 9170 1955 50  0000 L CNN
+F 2 "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical" V 9030 2000 50  0001 C CNN
+F 3 "~" H 9100 2000 50  0001 C CNN
+	1    9100 2000
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:VCC #PWR017
+U 1 1 6B3C0002
+P 9100 1850
+F 0 "#PWR017" H 9100 1700 50  0001 C CNN
+F 1 "VCC" H 9115 2023 50  0000 C CNN
+F 2 "" H 9100 1850 50  0001 C CNN
+F 3 "" H 9100 1850 50  0001 C CNN
+	1    9100 1850
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9100 2150 9505 2150
+Text Notes 8300 1650 0    50   ~ 0
+R3: extra CLK pull-up (rev3). With only RN4 (3k3)\nthe CLK rising edge behind the PAL port diodes is\ntoo slow: the 74HC165 double-clocks and every\nbutton reads as Right.
 $EndSCHEMATC
