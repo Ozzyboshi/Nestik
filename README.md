@@ -4,7 +4,9 @@ NES/SNES arcade stick controller PCB (two 74HC165 shift registers, raphnet-style
 
 Reimplemenation of NES and SNES controller
 
-![Nestik PCB preview](preview.png)
+![Nestik 3D render](render-3d.png)
+
+![Nestik PCB layout](preview.png)
 
 
 ## BOM
